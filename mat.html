@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>70 Günde TYT Matematik Kamp-Ödev Programı</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #f39c12;
+            --secondary-color: #2c3e50;
+            --background-color: #f4f6f9;
+            --table-header-bg: #34495e;
+            --table-header-text: #ffffff;
+            --table-row-light: #ffffff;
+            --table-row-dark: #ecf0f1;
+            --text-color: #333;
+            --border-color: #dcdcdc;
+            --box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--table-row-light);
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        h1 {
+            color: var(--secondary-color);
+            margin: 0;
+        }
+
+        h2 {
+            background-color: var(--primary-color);
+            color: var(--table-header-text);
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .intro {
+            background-color: #eaf2f8;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .progress-container {
+            margin-bottom: 20px;
+        }
+
+        .progress-bar-wrapper {
+            background-color: var(--table-row-dark);
+            border-radius: 25px;
+            padding: 3px;
+        }
+
+        #progressBar {
+            width: 0%;
+            height: 25px;
+            background-color: var(--primary-color);
+            background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, transparent 75%, transparent);
+            background-size: 1rem 1rem;
+            border-radius: 25px;
+            transition: width 0.4s ease-in-out;
+            text-align: center;
+            line-height: 25px;
+            color: white;
+            font-weight: bold;
+        }
+        
+        #progressText {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 5px;
+            color: var(--secondary-color);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            border: 1px solid var(--border-color);
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        thead {
+            background-color: var(--table-header-bg);
+            color: var(--table-header-text);
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--table-row-dark);
+        }
+
+        td.day {
+            font-weight: bold;
+            text-align: center;
+            background-color: #f2f2f2;
+            width: 5%;
+        }
+
+        td.checkbox-cell {
+            width: 5%;
+            text-align: center;
+        }
+
+        input[type="checkbox"] {
+            transform: scale(1.5);
+            cursor: pointer;
+        }
+
+        .reset-button {
+            display: block;
+            width: 150px;
+            margin: 20px auto;
+            padding: 10px 15px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .reset-button:hover {
+            background-color: #c0392b;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+            font-size: 14px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>70 Günde TYT Matematik</h1>
+            <p>KAMP-ÖDEV PROGRAMI</p>
+        </header>
+
+        <div class="intro">
+            <p><strong>Programa Hoş Geldiniz!</strong> Aşağıdaki tablodan günlük konu anlatımlarını ve ödevleri takip edebilirsiniz. Tamamladığınız her görevin yanındaki kutucuğu işaretleyerek ilerlemenizi kaydedin. Sayfayı yenileseniz veya kapatsanız bile ilerlemeniz kaybolmaz.</p>
+        </div>
+
+        <div class="progress-container">
+            <div id="progressText">Genel İlerleme: 0%</div>
+            <div class="progress-bar-wrapper">
+                <div id="progressBar"></div>
+            </div>
+        </div>
+
+        <section id="days-1-35">
+            <h2>01-35. Gün</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>GÜN</th>
+                            <th>KONU ANLATIM VİDEOLARI</th>
+                            <th>SAYFA NO</th>
+                            <th>✓</th>
+                            <th>ÖDEVLER (SORU BANKASI)</th>
+                            <th>SAYFA NO</th>
+                            <th>✓</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data will be inserted by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="days-36-70">
+            <h2>36-70. Gün</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>GÜN</th>
+                            <th>KONU ANLATIM VİDEOLARI</th>
+                            <th>SAYFA NO</th>
+                            <th>✓</th>
+                            <th>ÖDEVLER (SORU BANKASI)</th>
+                            <th>SAYFA NO</th>
+                            <th>✓</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data will be inserted by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <button class="reset-button" id="resetButton">İlerlemeyi Sıfırla</button>
+
+        <footer>
+            <p>www.merthoca.com</p>
+        </footer>
+    </div>
+
+    <script>
+    const scheduleData = [
+        // Days 1-35
+        { day: 1, topic: 'Sayı Kümeleri', topicPages: '8-9', task: 'Temel Tanım Testi 1-2', taskPages: '6-9' },
+        { day: 1, topic: 'Pozitif ve Negatif Sayılar', topicPages: '10-11', task: 'Temel Tanım Testi', taskPages: '10-11' },
+        { day: 2, topic: 'En Büyük ve En Küçük Değer 1', topicPages: '12-13', task: 'Temel Tanım Testi 1', taskPages: '12-13' },
+        { day: 2, topic: 'En Büyük ve En Küçük Değer 2', topicPages: '14', task: 'Temel Tanım Testi 2', taskPages: '14-15' },
+        { day: 3, topic: 'Tek ve Çift Sayılar 1', topicPages: '15-16', task: 'Temel Tanım Testi 1', taskPages: '16-17' },
+        { day: 3, topic: 'Tek ve Çift Sayılar 2', topicPages: '17-18', task: 'Temel Tanım Testi 2', taskPages: '18-19' },
+        { day: 4, topic: 'Ardışık Sayılar', topicPages: '19-21', task: 'Temel Tanım Testi 1-2', taskPages: '20-23' },
+        { day: 4, topic: 'Ardışık Sayı Örüntüleri', topicPages: '22-24', task: 'Temel Tanım Testi', taskPages: '24-25' },
+        { day: 5, topic: 'Asal Sayılar', topicPages: '25-27', task: 'Temel Tanım Testi 1-2', taskPages: '26-29' },
+        { day: 5, topic: 'Faktöriyel', topicPages: '28-29', task: 'Temel Tanım Testi', taskPages: '30-31' },
+        { day: 6, topic: 'Temel Kavramlar Bölüm Bitirme Testi 1', topicPages: '30-31', task: 'Bölüm Bitirme Testi 1', taskPages: '32-33' },
+        { day: 6, topic: 'Temel Kavramlar Bölüm Bitirme Testi 2', topicPages: '32-33', task: 'Bölüm Bitirme Testi 2', taskPages: '34-35' },
+        { day: 7, topic: 'Temel Kavramlar Efişinado Testi 1', topicPages: '34-35', task: 'Efişinado Testi 1', taskPages: '36-37' },
+        { day: 7, topic: 'Temel Kavramlar Efişinado Testi 2', topicPages: '36-37', task: 'Efişinado Testi 2', taskPages: '38-39' },
+        { day: 8, topic: 'Sayı Basamakları 1', topicPages: '38-40', task: 'Temel Tanım Testi 1', taskPages: '40-41' },
+        { day: 8, topic: 'Sayı Basamakları 2', topicPages: '41-42', task: 'Temel Tanım Testi 2', taskPages: '42-43' },
+        { day: 9, topic: 'Sayı Basamakları Bölüm Bitirme Testi', topicPages: '43-44', task: 'Bölüm Bitirme Testi', taskPages: '44-45' },
+        { day: 9, topic: 'Sayı Basamakları Efişinado Testi', topicPages: '45-46', task: 'Efişinado Testi', taskPages: '46-47' },
+        { day: 10, topic: 'Rasyonel Sayılar 1', topicPages: '47-49', task: 'Temel Tanım Testi 1', taskPages: '48-49' },
+        { day: 10, topic: 'Rasyonel Sayılar 2', topicPages: '50-51', task: 'Temel Tanım Testi 2', taskPages: '50-51' },
+        { day: 11, topic: 'Ondalık Sayılar 1', topicPages: '52-53', task: 'Temel Tanım Testi 1-2', taskPages: '52-55' },
+        { day: 11, topic: 'Ondalık Sayılar 2', topicPages: '54-55', task: 'Temel Tanım Testi 3', taskPages: '56-57' },
+        { day: 12, topic: 'Rasyonel Sayılar Bölüm Bitirme Testi', topicPages: '56-57', task: 'Bölüm Bitirme Testi', taskPages: '58-59' },
+        { day: 12, topic: 'Rasyonel Sayılar Efişinado Testi', topicPages: '58-60', task: 'Efişinado Testi 1-2', taskPages: '60-63' },
+        { day: 13, topic: 'Bölme', topicPages: '61-62', task: 'Temel Tanım Testi 1-2', taskPages: '64-67' },
+        { day: 13, topic: 'Bölünebilme', topicPages: '63-65', task: 'Temel Tanım Testi 1-2', taskPages: '68-71' },
+        { day: 14, topic: 'Bölme Bölünebilme Bölüm Bitirme Testi', topicPages: '66-67', task: 'Bölüm Bitirme Testi', taskPages: '72-73' },
+        { day: 14, topic: 'Bölme Bölünebilme Efişinado Testi', topicPages: '68-69', task: 'Efişinado Testi 1-2', taskPages: '74-77' },
+        { day: 15, topic: 'EBOB EKOK 1', topicPages: '70-72', task: 'Temel Tanım Testi 1', taskPages: '78-79' },
+        { day: 15, topic: 'EBOB EKOK 2', topicPages: '73-75', task: 'Temel Tanım Testi 2-3', taskPages: '80-83' },
+        { day: 16, topic: 'EBOB EKOK Bölüm Bitirme Testi', topicPages: '76-77', task: 'Bölüm Bitirme Testi', taskPages: '84-85' },
+        { day: 16, topic: 'EBOB EKOK Efişinado Testi', topicPages: '78-79', task: 'Efişinado Testi', taskPages: '86-87' },
+        { day: 17, topic: 'I ve II Bilinmeyenli Denklemler 1', topicPages: '80-81', task: 'Temel Tanım Testi 1-2', taskPages: '88-91' },
+        { day: 17, topic: 'I ve II Bilinmeyenli Denklemler 2', topicPages: '82', task: 'Temel Tanım Testi 3', taskPages: '92-93' },
+        { day: 18, topic: 'I ve II Bilinmeyenli Denklemler Bölüm Bitirme Testi', topicPages: '83-84', task: 'Bölüm Bitirme Testi', taskPages: '94-95' },
+        { day: 18, topic: 'I ve II Bilinmeyenli Denklemler Efişinado Testi', topicPages: '85-86', task: 'Efişinado Testi', taskPages: '96-97' },
+        { day: 19, topic: 'Basit Eşitsizlikler 1', topicPages: '87-89', task: 'Temel Tanım Testi 1-2', taskPages: '98-101' },
+        { day: 19, topic: 'Basit Eşitsizlikler 2', topicPages: '90-91', task: 'Temel Tanım Testi 3', taskPages: '102-103' },
+        { day: 20, topic: 'Basit Eşitsizlikler Bölüm Bitirme Testi', topicPages: '92-93', task: 'Bölüm Bitirme Testi', taskPages: '104-105' },
+        { day: 20, topic: 'Basit Eşitsizlikler Efişinado Testi', topicPages: '94-95', task: 'Efişinado Testi 1-2', taskPages: '106-109' },
+        { day: 21, topic: 'Mutlak Değer 1', topicPages: '96-98', task: 'Temel Tanım Testi 1-2', taskPages: '110-113' },
+        { day: 21, topic: 'Mutlak Değer 2', topicPages: '99-100', task: 'Temel Tanım Testi 3', taskPages: '114-115' },
+        { day: 22, topic: 'Mutlak Değer Bölüm Bitirme Testi', topicPages: '101-102', task: 'Bölüm Bitirme Testi', taskPages: '116-117' },
+        { day: 22, topic: 'Mutlak Değer Efişinado Testi', topicPages: '103-104', task: 'Efişinado Testi 1-2', taskPages: '118-121' },
+        { day: 23, topic: 'Üslü Sayılar 1', topicPages: '105-107', task: 'Temel Tanım Testi 1-2', taskPages: '122-125' },
+        { day: 23, topic: 'Üslü Sayılar 2', topicPages: '108-109', task: 'Temel Tanım Testi 3', taskPages: '126-127' },
+        { day: 24, topic: 'Üslü Sayılar Bölüm Bitirme Testi', topicPages: '110-111', task: 'Bölüm Bitirme Testi 1', taskPages: '128-129' },
+        { day: 24, topic: 'Üslü Sayılar Efişinado Testi', topicPages: '112-114', task: 'Efişinado Testi 1-2', taskPages: '130-133' },
+        { day: 25, topic: 'Köklü Sayılar 1', topicPages: '115-117', task: 'Temel Tanım Testi 1-2', taskPages: '134-137' },
+        { day: 25, topic: 'Köklü Sayılar 2', topicPages: '118-120', task: 'Temel Tanım Testi 3-4', taskPages: '138-141' },
+        { day: 26, topic: 'Köklü Sayılar Bölüm Bitirme Testi', topicPages: '121-122', task: 'Bölüm Bitirme Testi', taskPages: '142-143' },
+        { day: 26, topic: 'Köklü Sayılar Efişinado Testi', topicPages: '123-125', task: 'Efişinado Testi', taskPages: '144-145' },
+        { day: 27, topic: 'Çarpanlara Ayırma 1', topicPages: '126-127', task: 'Temel Tanım Testi 1-2', taskPages: '146-149' },
+        { day: 27, topic: 'Çarpanlara Ayırma 2', topicPages: '128-129', task: 'Temel Tanım Testi 3', taskPages: '150-151' },
+        { day: 28, topic: 'Çarpanlara Ayırma Bölüm Bitirme Testi', topicPages: '130-131', task: 'Bölüm Bitirme Testi', taskPages: '152-153' },
+        { day: 28, topic: 'Çarpanlara Ayırma Efişinado Testi', topicPages: '132-133', task: 'Efişinado Testi 1-2', taskPages: '154-157' },
+        { day: 29, topic: 'Oran Orantı 1', topicPages: '134-135', task: 'Temel Tanım Testi 1-2', taskPages: '158-161' },
+        { day: 29, topic: 'Oran Orantı 2', topicPages: '136-138', task: 'Temel Tanım Testi 3-4', taskPages: '162-165' },
+        { day: 30, topic: 'Oran Orantı Bölüm Bitirme Testi', topicPages: '139-140', task: 'Bölüm Bitirme Testi', taskPages: '166-167' },
+        { day: 30, topic: 'Oran Orantı Efişinado Testi', topicPages: '141-143', task: 'Efişinado Testi', taskPages: '168-169' },
+        { day: 31, topic: 'Sayı Problemleri 1', topicPages: '144-145', task: 'Temel Tanım Testi 1', taskPages: '170-171' },
+        { day: 31, topic: 'Sayı Problemleri 2', topicPages: '146-147', task: 'Temel Tanım Testi 2', taskPages: '172-173' },
+        { day: 32, topic: 'Sayı Problemleri 3', topicPages: '148-149', task: 'Temel Tanım Testi 3', taskPages: '174-175' },
+        { day: 32, topic: 'Sayı Problemleri 4', topicPages: '150-151', task: 'Temel Tanım Testi 4', taskPages: '176-177' },
+        { day: 33, topic: 'Sayı Problemleri Bölüm Bitirme Testi 1', topicPages: '152-153', task: 'Bölüm Bitirme Testi 1', taskPages: '178-179' },
+        { day: 33, topic: 'Sayı Problemleri Bölüm Bitirme Testi 2', topicPages: '154-155', task: 'Bölüm Bitirme Testi 2', taskPages: '180-181' },
+        { day: 34, topic: 'Sayı Problemleri Efişinado Testi 1', topicPages: '156-157', task: 'Efişinado Testi 1', taskPages: '182-183' },
+        { day: 34, topic: 'Sayı Problemleri Efişinado Testi 2', topicPages: '158-159', task: 'Efişinado Testi 2', taskPages: '184-185' },
+        { day: 35, topic: 'Kesir Problemleri 1', topicPages: '160-161', task: 'Temel Tanım Testi 1', taskPages: '186-187' },
+        { day: 35, topic: 'Kesir Problemleri 2', topicPages: '162-163', task: 'Temel Tanım Testi 2', taskPages: '188-189' },
+        // Days 36-70
+        { day: 36, topic: 'Kesir Problemleri Bölüm Bitirme Testi', topicPages: '164-165', task: 'Bölüm Bitirme Testi', taskPages: '190-191' },
+        { day: 36, topic: 'Kesir Problemleri Efişinado Testi', topicPages: '166-167', task: 'Efişinado Testi', taskPages: '192-193' },
+        { day: 37, topic: 'Yaş Problemleri 1', topicPages: '168-170', task: 'Temel Tanım Testi 1', taskPages: '194-195' },
+        { day: 37, topic: 'Yaş Problemleri 2', topicPages: '171-172', task: 'Temel Tanım Testi 2', taskPages: '196-197' },
+        { day: 38, topic: 'Yaş Problemleri Bölüm Bitirme Testi', topicPages: '173-174', task: 'Bölüm Bitirme Testi', taskPages: '198-199' },
+        { day: 38, topic: 'Yaş Problemleri Efişinado Testi', topicPages: '175-177', task: 'Efişinado Testi', taskPages: '200-201' },
+        { day: 39, topic: 'Yüzde Problemleri 1', topicPages: '178-179', task: 'Temel Tanım Testi 1', taskPages: '202-203' },
+        { day: 39, topic: 'Yüzde Problemleri 2', topicPages: '180-181', task: 'Temel Tanım Testi 2', taskPages: '204-205' },
+        { day: 40, topic: 'Yüzde Problemleri Bölüm Bitirme Testi', topicPages: '182-183', task: 'Bölüm Bitirme Testi', taskPages: '206-207' },
+        { day: 40, topic: 'Yüzde Problemleri Efişinado Testi', topicPages: '184-186', task: 'Efişinado Testi', taskPages: '208-209' },
+        { day: 41, topic: 'Kâr Zarar Problemleri 1', topicPages: '187-188', task: 'Temel Tanım Testi 1', taskPages: '210-211' },
+        { day: 41, topic: 'Kâr Zarar Problemleri 2', topicPages: '189-190', task: 'Temel Tanım Testi 2', taskPages: '212-213' },
+        { day: 42, topic: 'Kâr Zarar Problemleri Bölüm Bitirme Testi', topicPages: '191-193', task: 'Bölüm Bitirme Testi', taskPages: '214-215' },
+        { day: 42, topic: 'Kâr Zarar Problemleri Efişinado Testi', topicPages: '194-196', task: 'Efişinado Testi 1-2', taskPages: '216-219' },
+        { day: 43, topic: 'Karışım Problemleri 1', topicPages: '197-198', task: 'Temel Tanım Testi 1', taskPages: '220-221' },
+        { day: 43, topic: 'Karışım Problemleri 2', topicPages: '199', task: 'Temel Tanım Testi 2', taskPages: '222-223' },
+        { day: 44, topic: 'Karışım Problemleri Bölüm Bitirme Testi', topicPages: '200-201', task: 'Bölüm Bitirme Testi', taskPages: '224-225' },
+        { day: 44, topic: 'Karışım Problemleri Efişinado Testi', topicPages: '202-203', task: 'Efişinado Testi', taskPages: '226-227' },
+        { day: 45, topic: 'Hareket Problemleri 1', topicPages: '204-206', task: 'Temel Tanım Testi 1-2', taskPages: '228-231' },
+        { day: 45, topic: 'Hareket Problemleri 2', topicPages: '207-208', task: 'Temel Tanım Testi 3', taskPages: '232-233' },
+        { day: 46, topic: 'Hareket Problemleri Bölüm Bitirme Testi', topicPages: '209-211', task: 'Bölüm Bitirme Testi', taskPages: '234-235' },
+        { day: 46, topic: 'Hareket Problemleri Efişinado Testi', topicPages: '212-214', task: 'Efişinado Testi', taskPages: '236-237' },
+        { day: 47, topic: 'İşçi Problemleri 1', topicPages: '215-216', task: 'Temel Tanım Testi 1', taskPages: '238-239' },
+        { day: 47, topic: 'İşçi Problemleri 2', topicPages: '217', task: 'Temel Tanım Testi 2', taskPages: '240-241' },
+        { day: 48, topic: 'İşçi Problemleri Bölüm Bitirme Testi', topicPages: '218-219', task: 'Bölüm Bitirme Testi', taskPages: '242-243' },
+        { day: 48, topic: 'İşçi Problemleri Efişinado Testi', topicPages: '220-221', task: 'Efişinado Testi', taskPages: '244-245' },
+        { day: 49, topic: 'Sıradışı Problemler Bölüm Bitirme Testi', topicPages: '222-223', task: 'Bölüm Bitirme Testi 1-2', taskPages: '246-249' },
+        { day: 49, topic: 'Sıradışı Problemler Efişinado Testi', topicPages: '224-227', task: 'Efişinado Testi 1-2', taskPages: '250-253' },
+        { day: 50, topic: 'Grafik Analizi', topicPages: '228-230', task: 'Temel Tanım Testi 1-2', taskPages: '254-257' },
+        { day: 50, topic: 'Veri Analizi (İstatistik)', topicPages: '231-233', task: 'Temel Tanım Testi 1-2', taskPages: '258-261' },
+        { day: 51, topic: 'Grafik ve Veri Analizi Bölüm Bitirme Testi 1', topicPages: '234-235', task: 'Bölüm Bitirme Testi 1', taskPages: '262-263' },
+        { day: 51, topic: 'Grafik ve Veri Analizi Bölüm Bitirme Testi 2', topicPages: '236-238', task: 'Bölüm Bitirme Testi 2', taskPages: '264-265' },
+        { day: 52, topic: 'Grafik ve Veri Analizi Efişinado Testi 1', topicPages: '239-240', task: 'Efişinado Testi 1', taskPages: '266-267' },
+        { day: 52, topic: 'Grafik ve Veri Analizi Efişinado Testi 2', topicPages: '241-243', task: 'Efişinado Testi 2', taskPages: '268-269' },
+        { day: 53, topic: 'Mantık 1', topicPages: '244-245', task: 'Temel Tanım Testi 1', taskPages: '270-271' },
+        { day: 53, topic: 'Mantık 2', topicPages: '246-248', task: 'Temel Tanım Testi 2', taskPages: '272-273' },
+        { day: 54, topic: 'Mantık Bölüm Bitirme Testi', topicPages: '249-250', task: 'Bölüm Bitirme Testi', taskPages: '274-275' },
+        { day: 54, topic: 'Mantık Efişinado Testi', topicPages: '251-253', task: 'Efişinado Testi', taskPages: '276-277' },
+        { day: 55, topic: 'Kümeler 1', topicPages: '254-255', task: 'Temel Tanım Testi 1', taskPages: '278-279' },
+        { day: 55, topic: 'Kümeler 2', topicPages: '256-258', task: 'Temel Tanım Testi 2-3', taskPages: '280-283' },
+        { day: 56, topic: 'Kümeler 3', topicPages: '259-261', task: 'Temel Tanım Testi 4', taskPages: '284-285' },
+        { day: 56, topic: 'Kartezyen Çarpım', topicPages: '262-264', task: 'Temel Tanım Testi', taskPages: '286-287' },
+        { day: 57, topic: 'Küme Problemleri 1', topicPages: '265-266', task: 'Temel Tanım Testi 1', taskPages: '288' },
+        { day: 57, topic: 'Küme Problemleri 2', topicPages: '267-268', task: 'Temel Tanım Testi 2', taskPages: '289' },
+        { day: 58, topic: 'Kümeler Bölüm Bitirme Testi', topicPages: '269-270', task: 'Bölüm Bitirme Testi 1-2', taskPages: '290-293' },
+        { day: 58, topic: 'Kümeler Efişinado Testi', topicPages: '271-273', task: 'Efişinado Testi 1-2', taskPages: '294-297' },
+        { day: 59, topic: 'Fonksiyonlar 1', topicPages: '274-277', task: 'Temel Tanım Testi 1', taskPages: '298-299' },
+        { day: 59, topic: 'Fonksiyonlar 2', topicPages: '278-280', task: 'Temel Tanım Testi 2', taskPages: '300-301' },
+        { day: 60, topic: 'Fonksiyonlar 3', topicPages: '281-283', task: 'Temel Tanım Testi 3', taskPages: '302-303' },
+        { day: 60, topic: 'Fonksiyonlar 4', topicPages: '284-285', task: 'Temel Tanım Testi 4', taskPages: '304-305' },
+        { day: 61, topic: 'Fonksiyonlar 5', topicPages: '286-287', task: 'Temel Tanım Testi 5', taskPages: '306-307' },
+        { day: 61, topic: 'Fonksiyonlar 6', topicPages: '288-290', task: 'Temel Tanım Testi 6', taskPages: '308-309' },
+        { day: 62, topic: 'Fonksiyonlar 7', topicPages: '291-292', task: 'Temel Tanım Testi 7', taskPages: '310-311' },
+        { day: 62, topic: 'Fonksiyonlar 8', topicPages: '293-294', task: 'Temel Tanım Testi 8', taskPages: '312-313' },
+        { day: 63, topic: 'Fonksiyonlar Bölüm Bitirme Testi 1', topicPages: '295-297', task: 'Bölüm Bitirme Testi 1', taskPages: '314-315' },
+        { day: 63, topic: 'Fonksiyonlar Bölüm Bitirme Testi 2', topicPages: '298-299', task: 'Bölüm Bitirme Testi 2', taskPages: '316-317' },
+        { day: 64, topic: 'Fonksiyonlar Efişinado Testi 1', topicPages: '300-302', task: 'Efişinado Testi 1', taskPages: '318-319' },
+        { day: 64, topic: 'Fonksiyonlar Efişinado Testi 2', topicPages: '303-304', task: 'Efişinado Testi 2', taskPages: '320-321' },
+        { day: 65, topic: 'Permütasyon 1', topicPages: '305-306', task: 'Temel Tanım Testi 1', taskPages: '322-323' },
+        { day: 65, topic: 'Permütasyon 2', topicPages: '307-309', task: 'Temel Tanım Testi 2-3', taskPages: '324-327' },
+        { day: 66, topic: 'Kombinasyon 1', topicPages: '310-311', task: 'Temel Tanım Testi 1-2', taskPages: '328-331' },
+        { day: 66, topic: 'Kombinasyon 2', topicPages: '312-314', task: 'Temel Tanım Testi 3', taskPages: '332-333' },
+        { day: 67, topic: 'Binom Açılımı 1', topicPages: '315-316', task: 'Temel Tanım Testi 1', taskPages: '334-335' },
+        { day: 67, topic: 'Binom Açılımı 2', topicPages: '317-318', task: 'Temel Tanım Testi 2', taskPages: '336-337' },
+        { day: 68, topic: 'Permütasyon Kombinasyon Binom Açılımı Bölüm Bitirme Testi', topicPages: '319-321', task: 'Bölüm Bitirme Testi', taskPages: '338-339' },
+        { day: 68, topic: 'Permütasyon Kombinasyon Binom Açılımı Efişinado Testi', topicPages: '322-325', task: 'Efişinado Testi 1-2', taskPages: '340-343' },
+        { day: 69, topic: 'Olasılık 1', topicPages: '326-329', task: 'Temel Tanım Testi 1', taskPages: '344-345' },
+        { day: 69, topic: 'Olasılık 2', topicPages: '330-331', task: 'Temel Tanım Testi 2', taskPages: '346-347' },
+        { day: 70, topic: 'Olasılık Bölüm Bitirme Testi', topicPages: '332-333', task: 'Bölüm Bitirme Testi', taskPages: '348-349' },
+        { day: 70, topic: 'Olasılık Efişinado Testi', topicPages: '334-336', task: 'Efişinado Testi', taskPages: '350-351' },
+    ];
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        const tableBody1 = document.querySelector('#days-1-35 tbody');
+        const tableBody2 = document.querySelector('#days-36-70 tbody');
+
+        // Group data by day
+        const groupedData = scheduleData.reduce((acc, item) => {
+            acc[item.day] = acc[item.day] || [];
+            acc[item.day].push(item);
+            return acc;
+        }, {});
+        
+        let checkboxCounter = 0;
+        
+        Object.keys(groupedData).forEach(day => {
+            const dayTasks = groupedData[day];
+            const rowspan = dayTasks.length;
+            let dayCellAdded = false;
+
+            dayTasks.forEach((task, index) => {
+                const row = document.createElement('tr');
+                const topicCheckboxId = `cb-d${day}-k${index}`;
+                const taskCheckboxId = `cb-d${day}-t${index}`;
+                checkboxCounter += 2;
+
+                let dayCellHtml = '';
+                if (!dayCellAdded) {
+                    dayCellHtml = `<td class="day" rowspan="${rowspan}">${day}. GÜN</td>`;
+                    dayCellAdded = true;
+                }
+                
+                row.innerHTML = `
+                    ${dayCellHtml}
+                    <td>${task.topic}</td>
+                    <td>${task.topicPages}</td>
+                    <td class="checkbox-cell"><input type="checkbox" id="${topicCheckboxId}"></td>
+                    <td>${task.task}</td>
+                    <td>${task.taskPages}</td>
+                    <td class="checkbox-cell"><input type="checkbox" id="${taskCheckboxId}"></td>
+                `;
+                
+                if (day <= 35) {
+                    tableBody1.appendChild(row);
+                } else {
+                    tableBody2.appendChild(row);
+                }
+            });
+        });
+
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const totalTasks = checkboxes.length;
+
+        function updateProgress() {
+            const checkedCheckboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            const completedCount = checkedCheckboxes.length;
+            const percentage = totalTasks > 0 ? (completedCount / totalTasks) * 100 : 0;
+            
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${Math.round(percentage)}%`;
+            progressText.textContent = `Genel İlerleme: ${completedCount} / ${totalTasks} Tamamlandı`;
+        }
+
+        function saveState() {
+            checkboxes.forEach(checkbox => {
+                localStorage.setItem(checkbox.id, checkbox.checked);
+            });
+            updateProgress();
+        }
+
+        function loadState() {
+            checkboxes.forEach(checkbox => {
+                const isChecked = localStorage.getItem(checkbox.id) === 'true';
+                checkbox.checked = isChecked;
+            });
+            updateProgress();
+        }
+
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', saveState);
+        });
+        
+        document.getElementById('resetButton').addEventListener('click', function() {
+            const confirmReset = confirm('Tüm ilerlemenizi sıfırlamak istediğinizden emin misiniz? Bu işlem geri alınamaz.');
+            if (confirmReset) {
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = false;
+                    localStorage.removeItem(checkbox.id);
+                });
+                updateProgress();
+            }
+        });
+
+        loadState();
+    });
+    </script>
+</body>
+</html>
